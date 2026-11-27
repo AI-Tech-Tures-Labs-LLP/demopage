@@ -6,7 +6,7 @@ export const bubbleData = {
     link: 'https://stacklogix.com/sales',
     subComponents: [
       { id: 'advanced-ai-monitoring', title: 'Advanced AI Monitoring', description: 'Real-time AI-powered operational surveillance.', link: 'http://alertfindingstack-alertfindingstack-y4it-85d785-82-25-108-222.sslip.io/drifts' },
-      { id: 'automated-reports', title: 'Automated Reports', description: 'Self-generating data visualizations and insights.', link: 'https://stacklogix.com/automated-reports' },
+      { id: 'automated-reports', title: 'Automated Reports', description: 'Self-generating data visualizations and insights.', link: 'http://reportgen-reportgen-ehub1r-cc4f53-82-25-108-222.sslip.io/' },
       { id: 'command-center', title: 'Command Center', description: 'Centralized control room for enterprise management.', link: 'http://alertfindingstack-alertfindingstack-y4it-85d785-82-25-108-222.sslip.io/drifts' }
     ]
   },
@@ -17,7 +17,7 @@ export const bubbleData = {
     link: 'https://stacklogix.com/erp',
     subComponents: [
       { id: 'analyst-automated-reports', title: 'Business Intelligence', description: 'Schedule and auto-generate detailed performance reports.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/dashboard/product-insights' },
-      { id: 'analyst-audit-trails', title: 'Audit Trail', description: 'Comprehensive tracking of all system activities and changes.', link: 'http://audittrail-audittrail-feoxoe-fa9071-187-77-184-127.sslip.io/audit' },
+      { id: 'analyst-audit-trails', title: 'Audit Trail', description: 'Comprehensive tracking of all system activities and changes.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/finance-manager/audit-logs' },
       { id: 'analyst-command-center', title: 'Root Cause Analysis', description: 'Unified overview of system health and metrics.', link: 'http://alertfindingstack-alertfindingstack-y4it-85d785-82-25-108-222.sslip.io/findings/5e2f17d9-9c6d-48a1-a639-47e512d2cb0e' },
       { id: 'analyst-ai-monitoring', title: 'AI Insights Engine', description: 'Intelligent alerts and real-time anomaly detection.', link: 'http://alertfindingstack-alertfindingstack-y4it-85d785-82-25-108-222.sslip.io/findings/5e2f17d9-9c6d-48a1-a639-47e512d2cb0e' }
     ]
@@ -28,9 +28,9 @@ export const bubbleData = {
     color: '#e74c3c',
     link: 'https://stacklogix.com/top-management',
     subComponents: [
-      { id: 'order-fulfillment', title: 'Order Fulfillment', description: 'Streamlined tracking from order placement to delivery.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/login' },
+      { id: 'order-fulfillment', title: 'Order Fulfillment', description: 'Streamlined tracking from order placement to delivery.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/dashboard/sales-orders' },
       { id: 'procurement-inventory', title: 'Inventory Management', description: 'Smart stock optimization and supply chain visibility.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/login' },
-      { id: 'raw-materials', title: 'Sourcing of Raw Materials', description: 'Automated reordering and supplier tracking.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/login' },
+      { id: 'raw-materials', title: 'Sourcing of Raw Materials', description: 'Automated reordering and supplier tracking.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/dashboard/inventory' },
       { id: 'invoicing-vendor-management', title: 'Invoicing and Vendor Management', description: 'Centralized invoice processing and vendor portal.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/login' }
     ]
   },
@@ -40,8 +40,8 @@ export const bubbleData = {
     color: '#9b59b6',
     link: 'https://stacklogix.com/analytics',
     subComponents: [
-      { id: 'intelligent-dashboard', title: 'Intelligent Lead Assignment', description: 'Smart allocation of leads to representatives based on geography and workload.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/hunters' },
-      { id: 'lead-assignments', title: 'Field Sales Management', description: 'Operational workspace for hunters to manage leads, meetings, and visits.', link: 'https://stackhunter.stacklogix.ai/login' },
+      { id: 'intelligent-dashboard', title: 'Intelligent Lead Assignment', description: 'Smart allocation of leads to representatives based on geography and workload.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/territories' },
+      { id: 'lead-assignments', title: 'Field Sales Management', description: 'Operational workspace for hunters to manage leads, meetings, and visits.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/hunters' },
       { id: 'field-sales', title: 'AI Sales Monitoring', description: 'Continuous analysis of sales activities, conversion rates, and pipeline health.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/hunters' },
       { id: 'ai-sales-monitoring', title: 'Feedback and Collaboration', description: 'Seamless communication and visit feedback tracking between managers and hunters.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/hunters' }
     ]
