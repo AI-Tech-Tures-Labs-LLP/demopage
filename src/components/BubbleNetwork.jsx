@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { bubbleData } from '../data';
-import { Sparkles, X, ChevronRight, BarChart3, Database, ShieldCheck, ExternalLink, Package, Clock, TrendingUp, Layers, ShoppingCart, Briefcase, UserCheck, HeartHandshake, PieChart, BrainCircuit, Activity, Lightbulb, AlertTriangle, Sliders, ArrowRight, Users, Crown, Monitor, Bell, Zap, Shield, Target, ClipboardCheck, Bot, IndianRupee, Truck, Trophy, TrendingDown, CheckCircle2, MessageSquare, MapPin, Calendar, LogOut } from 'lucide-react';
+import IntelligenceHub from './IntelligenceHub';
+import { Sparkles, X, ChevronRight, BarChart3, Database, ShieldCheck, ExternalLink, Package, Clock, TrendingUp, Layers, ShoppingCart, Briefcase, UserCheck, HeartHandshake, PieChart, BrainCircuit, Activity, Lightbulb, AlertTriangle, Sliders, ArrowRight, Users, Crown, Monitor, Bell, Zap, Shield, Target, ClipboardCheck, Bot, IndianRupee, Truck, Trophy, TrendingDown, CheckCircle2, MessageSquare, MapPin, Calendar, LogOut, Factory } from 'lucide-react';
 
 const subComponentContent = {
   'advanced-ai-monitoring': {
@@ -303,6 +304,7 @@ const BubbleNetwork = ({ onLogout }) => {
   const [hoveredSalesWidgetIdx, setHoveredSalesWidgetIdx] = useState(null);
   const [hoveredAnalyticsWidgetIdx, setHoveredAnalyticsWidgetIdx] = useState(null);
   const [hoveredBulletIdx, setHoveredBulletIdx] = useState(null);
+  const [hoveredCatId, setHoveredCatId] = useState(null);
 
   useEffect(() => {
     let timeoutId;
@@ -345,13 +347,10 @@ const BubbleNetwork = ({ onLogout }) => {
     return () => { cancelled = true; };
   }, []);
 
-  // Design-space: always layout at 1920×945, then zoom to fit any viewport
-  const DESIGN_W = 1920;
-  const DESIGN_H = 945;
-  const rawZoom = Math.min(dimensions.width / DESIGN_W, dimensions.height / DESIGN_H);
-  const pageZoom = Math.round(rawZoom * 100) / 100;
-  const w = DESIGN_W;
-  const h = DESIGN_H;
+  // Layout is computed directly against the real viewport so it reflows
+  // (resizes/repositions) instead of being uniformly scaled to fit.
+  const w = dimensions.width;
+  const h = dimensions.height;
 
   // Animation-safe click handler with cooldown to prevent rapid-fire glitches
   const isAnimating = useRef(false);
@@ -406,39 +405,28 @@ const BubbleNetwork = ({ onLogout }) => {
       subPct = 0.66;
     }
 
+    // Category vertical positions are derived evenly from the category list,
+    // so adding/removing a category re-flows the layout automatically.
+    const catOrder = Object.keys(bubbleData);
+    const catSpacingDefault = 1 / (catOrder.length + 1);
+    const catTopFor = (i) => catSpacingDefault * (i + 1);
+
     const layout = {
       root: { left: R(w * rootPct), top: R(h * 0.48) },
-      cats: {
-        sales: { left: R(w * catPct), top: R(h * 0.14) },
-        topManagement: { left: R(w * catPct), top: R(h * 0.38) },
-        analytics: { left: R(w * catPct), top: R(h * 0.62) },
-        erp: { left: R(w * catPct), top: R(h * 0.86) }
-      },
-      subs: {
-        // Group 1 (Top Management)
-        'advanced-ai-monitoring': { left: R(w * subPct), top: R(h * 0.09) },
-        'automated-reports': { left: R(w * subPct), top: R(h * 0.14) },
-        'command-center': { left: R(w * subPct), top: R(h * 0.19) },
-
-        // Group 2 (Procurement)
-        'order-fulfillment': { left: R(w * subPct), top: R(h * 0.29) },
-        'procurement-inventory': { left: R(w * subPct), top: R(h * 0.34) },
-        'raw-materials': { left: R(w * subPct), top: R(h * 0.39) },
-        'invoicing-vendor-management': { left: R(w * subPct), top: R(h * 0.44) },
-
-        // Group 3 (Sales Enablement)
-        'intelligent-dashboard': { left: R(w * subPct), top: R(h * 0.53) },
-        'lead-assignments': { left: R(w * subPct), top: R(h * 0.58) },
-        'field-sales': { left: R(w * subPct), top: R(h * 0.63) },
-        'ai-sales-monitoring': { left: R(w * subPct), top: R(h * 0.68) },
-
-        // Group 4 (Analyst)
-        'analyst-automated-reports': { left: R(w * subPct), top: R(h * 0.77) },
-        'analyst-audit-trails': { left: R(w * subPct), top: R(h * 0.82) },
-        'analyst-command-center': { left: R(w * subPct), top: R(h * 0.87) },
-        'analyst-ai-monitoring': { left: R(w * subPct), top: R(h * 0.92) },
-      }
+      cats: {},
+      subs: {}
     };
+
+    catOrder.forEach((catId, i) => {
+      layout.cats[catId] = { left: R(w * catPct), top: R(h * catTopFor(i)) };
+      const subs = bubbleData[catId].subComponents;
+      const subSpacing = catSpacingDefault / (subs.length + 1);
+      const catTop = catTopFor(i);
+      const startTop = catTop - ((subs.length - 1) * subSpacing) / 2;
+      subs.forEach((sub, j) => {
+        layout.subs[sub.id] = { left: R(w * subPct), top: R(h * (startTop + j * subSpacing)) };
+      });
+    });
 
     if (!focusedNode) return layout;
 
@@ -446,7 +434,6 @@ const BubbleNetwork = ({ onLogout }) => {
 
     if (focusedType === 'root') {
       layout.root = { left: w < 768 ? R(w * 0.32) : R(w * 0.46), top: R(h * 0.50) };
-      const catOrder = ['sales', 'topManagement', 'analytics', 'erp'];
       const spacing = w < 768 ? 0.10 : 0.16;
       const startTop = 0.5 - ((catOrder.length - 1) * spacing) / 2;
       catOrder.forEach((catId, i) => {
@@ -509,12 +496,26 @@ const BubbleNetwork = ({ onLogout }) => {
 
   const rs = w < 600 ? 0.4 : w < 1024 ? 0.7 : 1;
 
+  // Category bubbles are stacked evenly across the viewport height, so their
+  // size must also shrink to fit whenever the window is short (or has many
+  // categories), not just when it is narrow.
+  const catCount = Object.keys(bubbleData).length;
+  const catSlotHeight = h / (catCount + 1);
+  const catRs = Math.min(rs, (catSlotHeight * 0.86) / 180);
+  const rootRs = Math.min(rs, (catSlotHeight * 1.1) / 240);
+
   const getSize = (type, id) => {
     const nodeId = id || (type === 'root' ? 'root' : null);
     if (!focusedNode) {
-      if (type === 'root') return { width: 240 * rs, height: 240 * rs, scale: 1, opacity: 1, zIndex: 10 };
-      if (type === 'cat') return { width: 180 * rs, height: 180 * rs, scale: 1, opacity: 1, zIndex: 11 };
-      if (type === 'sub') return { width: 40 * rs, height: 40 * rs, scale: 1, opacity: 1, zIndex: 12 };
+      if (type === 'root') return { width: 240 * rootRs, height: 240 * rootRs, scale: 1, opacity: 1, zIndex: 10 };
+      if (type === 'cat') return { width: 180 * catRs, height: 180 * catRs, scale: 1, opacity: 1, zIndex: 11 };
+      if (type === 'sub') {
+        // Sub-item bubbles stay hidden until their parent category bubble is hovered
+        const isRevealed = hoveredCatId && getCatFromSub(id) === hoveredCatId;
+        return isRevealed
+          ? { width: 40 * rs, height: 40 * rs, scale: 1, opacity: 1, zIndex: 12 }
+          : { width: 40 * rs, height: 40 * rs, scale: 0.1, opacity: 0, zIndex: 1 };
+      }
     }
 
     // Completely hide everything unrelated to the focused path
@@ -599,21 +600,20 @@ const BubbleNetwork = ({ onLogout }) => {
 
   return (
     <div
-      style={{ width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+      style={{ width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden' }}
       onClick={() => {
         if (focusedNode && !isAnimating.current) {
           handleNodeClick(null);
         }
       }}
     >
-      <div className="mesh-bg" />
-
-      <div style={{ width: `${DESIGN_W}px`, height: `${DESIGN_H}px`, zoom: pageZoom, position: 'relative', overflow: 'hidden' }}>
+      <div className={`mesh-bg${!focusedNode ? ' hub-ambient' : ''}`} aria-hidden="true" />
 
       <AnimatePresence>
         {focusedNode && (
           <motion.button
             initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+            aria-label="Back to intelligence hub"
             onClick={(e) => {
               e.stopPropagation();
               handleNodeClick(null);
@@ -627,7 +627,7 @@ const BubbleNetwork = ({ onLogout }) => {
             }}
             whileHover={{ scale: 1.1, background: '#fdfbf2' }}
           >
-            <X color="#a35b12" size={w < 768 ? 20 : 28} />
+            <X color="#a35b12" size={w < 768 ? 20 : 28} aria-hidden="true" />
           </motion.button>
         )}
       </AnimatePresence>
@@ -636,13 +636,17 @@ const BubbleNetwork = ({ onLogout }) => {
         initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, ...springConfig }}
         style={{ position: 'absolute', top: w < 768 ? '16px' : '24px', left: w < 768 ? '16px' : '24px', zIndex: 20 }}
       >
-        <h1 className="shining-text" style={{ fontSize: w < 768 ? '16px' : '32px', margin: 0, display: w < 768 && focusedNode ? 'none' : 'block' }}>StackLogix DEMO</h1>
+        <div className="hub-brand">
+          <h1 className="shining-text" style={{ fontSize: w < 400 ? '18px' : w < 768 ? '22px' : focusedNode ? '32px' : '38px', margin: 0, display: w < 768 && focusedNode ? 'none' : 'block' }}>StackLogix DEMO</h1>
+          {!focusedNode && <p className="hub-brand-tagline">Intelligence at every layer</p>}
+        </div>
       </motion.div>
 
-      {/* Sign Out Button in the bottom left corner */}
+      {/* Keep account navigation in the header. */}
       <AnimatePresence>
         {!focusedNode && (
           <motion.button
+            className="hub-header-button"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
@@ -653,13 +657,13 @@ const BubbleNetwork = ({ onLogout }) => {
             }}
             style={{
               position: 'absolute',
-              bottom: w < 768 ? '16px' : '24px',
-              left: w < 768 ? '16px' : '24px',
+              top: w < 768 ? '16px' : '28px',
+              right: w < 768 ? '16px' : '32px',
               zIndex: 20,
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
-              padding: w < 768 ? '8px 16px' : '10px 20px',
+              padding: w < 768 ? '8px 12px' : '10px 20px',
               borderRadius: '30px',
               background: 'rgba(255, 255, 255, 0.85)',
               backdropFilter: 'blur(8px)',
@@ -669,7 +673,6 @@ const BubbleNetwork = ({ onLogout }) => {
               fontSize: w < 768 ? '13px' : '15px',
               cursor: 'pointer',
               boxShadow: '0 4px 15px rgba(232, 149, 40, 0.08)',
-              outline: 'none',
               fontFamily: 'inherit'
             }}
             whileHover={{ 
@@ -686,10 +689,31 @@ const BubbleNetwork = ({ onLogout }) => {
         )}
       </AnimatePresence>
 
+      {/* Reference-inspired overview with persistent feature navigation. */}
+      {!focusedNode && (
+        <IntelligenceHub w={w} h={h} handleNodeClick={handleNodeClick} />
+      )}
+
+      {/* Focused-panel tree: root/category/sub-item bubbles that morph into full detail panels.
+          Only mounted while something is focused — the default (unfocused) view is now the
+          static tree layout above. */}
+      <AnimatePresence>
+      {focusedNode && (
+      <motion.div
+        key="focused-tree"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0, transition: { duration: 0.15 } }}
+        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+      >
       {/* SVG Connections with Animated Paths */}
       <svg width={w} height={h} style={{ position: 'absolute', top: 0, left: 0, pointerEvents: 'none', zIndex: 0 }}>
         {paths.map((path) => {
           let lineOpacity = 1;
+          if (!focusedNode && path.subId) {
+            // Cat -> Sub lines stay hidden until their category bubble is hovered
+            lineOpacity = hoveredCatId && path.catId === hoveredCatId ? 1 : 0;
+          }
           if (focusedNode) {
             if (focusedNode === 'root') {
               if (w < 768) {
@@ -721,11 +745,13 @@ const BubbleNetwork = ({ onLogout }) => {
             <g key={path.id}>
               <motion.path
                 style={{ willChange: 'opacity' }}
+                initial={{ d: path.d, opacity: 0 }}
                 animate={{ d: path.d, opacity: lineOpacity === 1 ? 0.35 : 0 }} transition={activeTransition}
                 fill="none" stroke="rgba(232, 149, 40, 0.8)" strokeWidth="3"
               />
               <motion.path
                 style={{ willChange: 'opacity' }}
+                initial={{ d: path.d, opacity: 0 }}
                 animate={{ d: path.d, opacity: lineOpacity === 1 ? 0.6 : 0 }} transition={activeTransition}
                 fill="none" stroke="#f2ac49" strokeWidth="1.5"
               />
@@ -771,8 +797,8 @@ const BubbleNetwork = ({ onLogout }) => {
               exit={{ opacity: 0, transition: { duration: 0.1 } }}
               style={{ position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center' }}
             >
-              <h1 style={{ fontSize: `${26 * rs}px`, fontWeight: '800', margin: 0 }}>StackLogix</h1>
-              <h2 style={{ fontSize: `${13 * rs}px`, fontWeight: '600', color: '#a35b12', letterSpacing: '2px', marginTop: '4px' }}>BRAIN</h2>
+              <h1 style={{ fontSize: `${26 * (focusedNode ? rs : rootRs)}px`, fontWeight: '800', margin: 0 }}>StackLogix</h1>
+              <h2 style={{ fontSize: `${13 * (focusedNode ? rs : rootRs)}px`, fontWeight: '600', color: '#a35b12', letterSpacing: '2px', marginTop: '4px' }}>BRAIN</h2>
             </motion.div>
           )}
         </AnimatePresence>
@@ -919,6 +945,8 @@ const BubbleNetwork = ({ onLogout }) => {
             style={{ position: 'absolute', willChange: isTransitioning ? 'left, top' : 'auto' }}
             animate={{ left: pos.left, top: pos.top, zIndex: size.zIndex }}
             transition={activeTransition}
+            onMouseEnter={() => !focusedNode && setHoveredCatId(cat.id)}
+            onMouseLeave={() => setHoveredCatId(prev => prev === cat.id ? null : prev)}
           >
             <motion.div
               className={`glass-bubble ${focus ? 'expanded' : ''}`}
@@ -959,7 +987,7 @@ const BubbleNetwork = ({ onLogout }) => {
                     {focusedNode === 'root' ? (
                       null
                     ) : (
-                      <h2 style={{ fontSize: `${16 * rs}px`, fontWeight: '700', textAlign: 'center', margin: '0 10px', color: 'var(--text-color)' }}>{cat.title}</h2>
+                      <h2 style={{ fontSize: `${16 * (focusedNode ? rs : catRs)}px`, fontWeight: '700', textAlign: 'center', margin: '0 10px', color: 'var(--text-color)' }}>{cat.title}</h2>
                     )}
                   </motion.div>
                 )}
@@ -2685,7 +2713,7 @@ const BubbleNetwork = ({ onLogout }) => {
                     }}>
                       <motion.h3
                         initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: size.opacity, x: 0, transition: { delay: focusedNode ? 0 : 0.4 } }}
+                        animate={{ opacity: size.opacity, x: 0, transition: { delay: focusedNode ? 0 : 0.05, duration: 0.2 } }}
                         exit={{ opacity: 0, transition: { duration: 0.1 } }}
                         onClick={() => handleNodeClick(sub.id)}
                         style={{
@@ -2712,7 +2740,9 @@ const BubbleNetwork = ({ onLogout }) => {
           );
         })
       )}
-      </div>
+      </motion.div>
+      )}
+      </AnimatePresence>
     </div>
   );
 };

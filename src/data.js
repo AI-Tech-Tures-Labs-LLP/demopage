@@ -45,5 +45,17 @@ export const bubbleData = {
       { id: 'field-sales', title: 'AI Sales Monitoring', description: 'Continuous analysis of sales activities, conversion rates, and pipeline health.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/hunters' },
       { id: 'ai-sales-monitoring', title: 'Feedback and Collaboration', description: 'Seamless communication and visit feedback tracking between managers and hunters.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/hunters' }
     ]
+  },
+  manufacturing: {
+    id: 'manufacturing',
+    title: 'Manufacturing',
+    color: '#2ecc71',
+    link: 'https://stacklogix.com/manufacturing',
+    subComponents: [
+      { id: 'production-planning', title: 'Production Planning', description: 'Schedule and coordinate production runs based on demand and capacity.', link: '#' },
+      { id: 'quality-control', title: 'Quality Control', description: 'Automated inspection tracking and defect analysis across production lines.', link: '#' },
+      { id: 'machine-monitoring', title: 'Machine Monitoring', description: 'Real-time visibility into equipment status, uptime, and maintenance needs.', link: '#' },
+      { id: 'work-order-tracking', title: 'Work Order Tracking', description: 'End-to-end tracking of work orders from raw material to finished goods.', link: '#' }
+    ]
   }
 };
