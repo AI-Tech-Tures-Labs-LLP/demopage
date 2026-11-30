@@ -19,7 +19,7 @@ export const bubbleData = {
       { id: 'analyst-automated-reports', title: 'Business Intelligence', description: 'Schedule and auto-generate detailed performance reports.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/dashboard/product-insights' },
       { id: 'analyst-audit-trails', title: 'Audit Trail', description: 'Comprehensive tracking of all system activities and changes.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/finance-manager/audit-logs' },
       { id: 'analyst-command-center', title: 'Root Cause Analysis', description: 'Unified overview of system health and metrics.', link: 'http://alertfindingstack-alertfindingstack-y4it-85d785-82-25-108-222.sslip.io/findings/5e2f17d9-9c6d-48a1-a639-47e512d2cb0e' },
-      { id: 'analyst-ai-monitoring', title: 'AI Insights Engine', description: 'Intelligent alerts and real-time anomaly detection.', link: 'http://alertfindingstack-alertfindingstack-y4it-85d785-82-25-108-222.sslip.io/findings/5e2f17d9-9c6d-48a1-a639-47e512d2cb0e' }
+      { id: 'analyst-ai-monitoring', title: 'Demand Planning & Approvals', description: 'Forecast-based plans with line-by-line approvals and a full audit trail.', link: 'http://inventory-vtkryl-518c8b-82-25-108-222.sslip.io/forecast' }
     ]
   },
   topManagement: {
@@ -29,8 +29,8 @@ export const bubbleData = {
     link: 'https://stacklogix.in/top-management',
     subComponents: [
       { id: 'order-fulfillment', title: 'Order Fulfillment', description: 'Streamlined tracking from order placement to delivery.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/dashboard/sales-orders' },
-      { id: 'procurement-inventory', title: 'Inventory Management', description: 'Smart stock optimization and supply chain visibility.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/login' },
-      { id: 'raw-materials', title: 'Sourcing of Raw Materials', description: 'Automated reordering and supplier tracking.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/dashboard/inventory' },
+      { id: 'procurement-inventory', title: 'Inventory Management', description: 'Smart stock optimization and supply chain visibility.', link: 'http://inventory-vtkryl-518c8b-82-25-108-222.sslip.io/alerts' },
+      { id: 'raw-materials', title: 'Sourcing of Raw Materials', description: 'Automated reordering and supplier tracking.', link: 'http://inventory-vtkryl-518c8b-82-25-108-222.sslip.io/rm-intelligence' },
       { id: 'invoicing-vendor-management', title: 'Invoicing and Vendor Management', description: 'Centralized invoice processing and vendor portal.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/login' }
     ]
   },

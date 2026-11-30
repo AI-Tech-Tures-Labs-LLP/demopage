@@ -258,20 +258,20 @@ const subComponentContent = {
     ]
   },
   'analyst-ai-monitoring': {
-    title: 'AI Insights Engine',
-    intro: 'Continuously analyzes business data to uncover opportunities, risks, and predictive insights.',
+    title: 'Demand Planning & Approvals',
+    intro: 'Analysts build the plan from the forecast, managers approve it line by line, and every change is recorded.',
     bullets: [
-      'Detects unusual patterns not visible through traditional reporting.',
-      'Uncovers hidden revenue opportunities and emerging risks.',
-      'Applies predictive analytics to forecast future trends.'
+      'Generates a worksheet per category owner with a suggested quantity for every product.',
+      'Requires a reason for any change over 20%, so every adjustment is explained.',
+      'Managers approve, send back with a note, or remove lines; send-backs create a new revision.'
     ],
     features: [
-      "Predictive Analytics",
-      "Anomaly Detection",
-      "Risk Identification",
-      "Opportunity Discovery",
-      "AI Recommendations",
-      "Pattern Recognition"
+      "Forecast-Based Worksheets",
+      "Category Ownership",
+      "Bulk % Adjustments",
+      "Reason Codes & Guardrails",
+      "Two-Step Approval (Product, then Raw Material)",
+      "Full Audit Trail"
     ]
   }
 };
@@ -291,7 +291,7 @@ const ALL_IMAGES = [
   '/automated_reports_and_dashboards.png',
   '/audit_trail.png',
   '/root_cause_analysis.png',
-  '/ai_insight_engine.png',
+  '/demand_planning.png',
   '/business_intelligence.png',
   '/sales.png',
   '/erp.png',
@@ -2521,7 +2521,7 @@ const BubbleNetwork = ({ onLogout }) => {
                           'automated-reports': { src: '/automated_reports_and_dashboards.png', aspect: '1425 / 889' },
                           'analyst-audit-trails': { src: '/audit_trail.png', aspect: '1203 / 929' },
                           'analyst-command-center': { src: '/root_cause_analysis.png', aspect: '1203 / 1008' },
-                          'analyst-ai-monitoring': { src: '/ai_insight_engine.png', aspect: '1203 / 1019' },
+                          'analyst-ai-monitoring': { src: '/demand_planning.png', aspect: '867 / 926' },
                           'analyst-automated-reports': { src: '/business_intelligence.png', aspect: '1203 / 768' }
                         };
                         // Interactive previews disabled - screenshots are shown instead. Re-enable by restoring the imports above and this map:
