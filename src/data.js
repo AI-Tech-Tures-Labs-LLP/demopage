@@ -31,7 +31,7 @@ export const bubbleData = {
       { id: 'order-fulfillment', title: 'Order Fulfillment', description: 'Streamlined tracking from order placement to delivery.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/dashboard/sales-orders' },
       { id: 'procurement-inventory', title: 'Inventory Management', description: 'Smart stock optimization and supply chain visibility.', link: 'http://inventory-vtkryl-518c8b-82-25-108-222.sslip.io/alerts' },
       { id: 'raw-materials', title: 'Sourcing of Raw Materials', description: 'Automated reordering and supplier tracking.', link: 'http://inventory-vtkryl-518c8b-82-25-108-222.sslip.io/rm-intelligence' },
-      { id: 'invoicing-vendor-management', title: 'Invoicing and Vendor Management', description: 'Centralized invoice processing and vendor portal.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/login' }
+      { id: 'invoicing-vendor-management', title: 'Invoicing and Vendor Management', description: 'Centralized invoice processing and vendor portal.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/finance-manager/sales-invoices' }
     ]
   },
   analytics: {
@@ -42,8 +42,8 @@ export const bubbleData = {
     subComponents: [
       { id: 'intelligent-dashboard', title: 'Intelligent Lead Assignment', description: 'Smart allocation of leads to representatives based on geography and workload.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/territories' },
       { id: 'lead-assignments', title: 'Field Sales Management', description: 'Operational workspace for hunters to manage leads, meetings, and visits.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/hunters' },
-      { id: 'field-sales', title: 'AI Sales Monitoring', description: 'Continuous analysis of sales activities, conversion rates, and pipeline health.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/hunters' },
-      { id: 'ai-sales-monitoring', title: 'Feedback and Collaboration', description: 'Seamless communication and visit feedback tracking between managers and hunters.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/hunters' }
+      { id: 'field-sales', title: 'AI Sales Monitoring', description: 'Continuous analysis of sales activities, conversion rates, and pipeline health.', link: 'https://stackhunter.stacklogix.ai/orders' },
+      { id: 'ai-sales-monitoring', title: 'Feedback and Collaboration', description: 'Seamless communication and visit feedback tracking between managers and hunters.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/follow-ups' }
     ]
   }
 };
