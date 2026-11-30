@@ -17,7 +17,7 @@ export const bubbleData = {
     link: 'https://stacklogix.in/erp',
     subComponents: [
       { id: 'analyst-automated-reports', title: 'Business Intelligence', description: 'Schedule and auto-generate detailed performance reports.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/dashboard/product-insights' },
-      { id: 'analyst-audit-trails', title: 'Audit Trail', description: 'Comprehensive tracking of all system activities and changes.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/finance-manager/audit-logs' },
+      { id: 'analyst-audit-trails', title: 'Audit Trail', description: 'Comprehensive tracking of all system activities and changes.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/login?redirect=/finance-manager/audit-logs' },
       { id: 'analyst-command-center', title: 'Root Cause Analysis', description: 'Unified overview of system health and metrics.', link: 'http://alertfindingstack-alertfindingstack-y4it-85d785-82-25-108-222.sslip.io/findings/5e2f17d9-9c6d-48a1-a639-47e512d2cb0e' },
       { id: 'analyst-ai-monitoring', title: 'Demand Planning & Approvals', description: 'Forecast-based plans with line-by-line approvals and a full audit trail.', link: 'http://inventory-vtkryl-518c8b-82-25-108-222.sslip.io/forecast' }
     ]
