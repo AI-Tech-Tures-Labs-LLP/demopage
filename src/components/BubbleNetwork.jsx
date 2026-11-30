@@ -1,7 +1,21 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { bubbleData } from '../data';
-import SalesOrdersPreview from './previews/SalesOrdersPreview';
+// import IntelligentLeadAssignmentPreview from './previews/IntelligentLeadAssignmentPreview';
+// import FieldSalesManagementPreview from './previews/FieldSalesManagementPreview';
+// import AiSalesMonitoringPreview from './previews/AiSalesMonitoringPreview';
+// import CollaborationFeedbackPreview from './previews/CollaborationFeedbackPreview';
+// import SalesOrdersPreview from './previews/SalesOrdersPreview';
+// import InventoryManagementPreview from './previews/InventoryManagementPreview';
+// import RawMaterialsPreview from './previews/RawMaterialsPreview';
+// import InvoicingPreview from './previews/InvoicingPreview';
+// import AdvancedAiMonitoringPreview from './previews/AdvancedAiMonitoringPreview';
+// import CommandCenterPreview from './previews/CommandCenterPreview';
+// import AutomatedReportsPreview from './previews/AutomatedReportsPreview';
+// import AuditTrailPreview from './previews/AuditTrailPreview';
+// import RootCauseAnalysisPreview from './previews/RootCauseAnalysisPreview';
+// import AiInsightEnginePreview from './previews/AiInsightEnginePreview';
+// import BusinessIntelligencePreview from './previews/BusinessIntelligencePreview';
 import { Sparkles, X, ChevronRight, BarChart3, Database, ShieldCheck, ExternalLink, Package, Clock, TrendingUp, Layers, ShoppingCart, Briefcase, UserCheck, HeartHandshake, PieChart, BrainCircuit, Activity, Lightbulb, AlertTriangle, Sliders, ArrowRight, Users, Crown, Monitor, Bell, Zap, Shield, Target, ClipboardCheck, Bot, IndianRupee, Truck, Trophy, TrendingDown, CheckCircle2, MessageSquare, MapPin, Calendar, LogOut } from 'lucide-react';
 
 const subComponentContent = {
@@ -2510,7 +2524,9 @@ const BubbleNetwork = ({ onLogout }) => {
                           'analyst-ai-monitoring': { src: '/ai_insight_engine.png', aspect: '1203 / 1019' },
                           'analyst-automated-reports': { src: '/business_intelligence.png', aspect: '1203 / 768' }
                         };
-                        const interactiveConfig = { 'order-fulfillment': SalesOrdersPreview };
+                        // Interactive previews disabled - screenshots are shown instead. Re-enable by restoring the imports above and this map:
+                        // const interactiveConfig = { 'intelligent-dashboard': IntelligentLeadAssignmentPreview, 'lead-assignments': FieldSalesManagementPreview, 'field-sales': AiSalesMonitoringPreview, 'ai-sales-monitoring': CollaborationFeedbackPreview, 'order-fulfillment': SalesOrdersPreview, 'procurement-inventory': InventoryManagementPreview, 'raw-materials': RawMaterialsPreview, 'invoicing-vendor-management': InvoicingPreview, 'advanced-ai-monitoring': AdvancedAiMonitoringPreview, 'command-center': CommandCenterPreview, 'automated-reports': AutomatedReportsPreview, 'analyst-audit-trails': AuditTrailPreview, 'analyst-command-center': RootCauseAnalysisPreview, 'analyst-ai-monitoring': AiInsightEnginePreview, 'analyst-automated-reports': BusinessIntelligencePreview };
+                        const interactiveConfig = {};
                         const Interactive = interactiveConfig[sub.id];
                         const config = imageConfig[sub.id];
                         const isContained = !!config;
