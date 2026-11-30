@@ -3,18 +3,18 @@ export const bubbleData = {
     id: 'sales',
     title: 'Top Management',
     color: '#e8a83d',
-    link: 'https://stacklogix.com/sales',
+    link: 'https://stacklogix.in/sales',
     subComponents: [
       { id: 'advanced-ai-monitoring', title: 'Advanced AI Monitoring', description: 'Real-time AI-powered operational surveillance.', link: 'http://alertfindingstack-alertfindingstack-y4it-85d785-82-25-108-222.sslip.io/drifts' },
       { id: 'automated-reports', title: 'Automated Reports', description: 'Self-generating data visualizations and insights.', link: 'http://reportgen-reportgen-ehub1r-cc4f53-82-25-108-222.sslip.io/' },
-      { id: 'command-center', title: 'Command Center', description: 'Centralized control room for enterprise management.', link: 'http://alertfindingstack-alertfindingstack-y4it-85d785-82-25-108-222.sslip.io/drifts' }
+      { id: 'command-center', title: 'Command Center', description: 'Centralized control room for enterprise management.', link: 'http://alertfindingstack-alertfindingstack-y4it-85d785-82-25-108-222.sslip.io/war-room' }
     ]
   },
   erp: {
     id: 'erp',
     title: 'Analytics',
     color: '#4a90e2',
-    link: 'https://stacklogix.com/erp',
+    link: 'https://stacklogix.in/erp',
     subComponents: [
       { id: 'analyst-automated-reports', title: 'Business Intelligence', description: 'Schedule and auto-generate detailed performance reports.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/dashboard/product-insights' },
       { id: 'analyst-audit-trails', title: 'Audit Trail', description: 'Comprehensive tracking of all system activities and changes.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/finance-manager/audit-logs' },
@@ -26,7 +26,7 @@ export const bubbleData = {
     id: 'topManagement',
     title: 'Procurement',
     color: '#e74c3c',
-    link: 'https://stacklogix.com/top-management',
+    link: 'https://stacklogix.in/top-management',
     subComponents: [
       { id: 'order-fulfillment', title: 'Order Fulfillment', description: 'Streamlined tracking from order placement to delivery.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/dashboard/sales-orders' },
       { id: 'procurement-inventory', title: 'Inventory Management', description: 'Smart stock optimization and supply chain visibility.', link: 'http://fulfillmentstacklogix-fulfillmentstacklo-bda093-187-77-184-127.sslip.io/login' },
@@ -38,7 +38,7 @@ export const bubbleData = {
     id: 'analytics',
     title: 'Sales Enablement',
     color: '#9b59b6',
-    link: 'https://stacklogix.com/analytics',
+    link: 'https://stacklogix.in/analytics',
     subComponents: [
       { id: 'intelligent-dashboard', title: 'Intelligent Lead Assignment', description: 'Smart allocation of leads to representatives based on geography and workload.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/territories' },
       { id: 'lead-assignments', title: 'Field Sales Management', description: 'Operational workspace for hunters to manage leads, meetings, and visits.', link: 'http://salesmanager-salesmanager-pp3j4m-9cd4eb-187-77-184-127.sslip.io/hunters' },

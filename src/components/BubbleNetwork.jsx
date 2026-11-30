@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { bubbleData } from '../data';
+import SalesOrdersPreview from './previews/SalesOrdersPreview';
 import { Sparkles, X, ChevronRight, BarChart3, Database, ShieldCheck, ExternalLink, Package, Clock, TrendingUp, Layers, ShoppingCart, Briefcase, UserCheck, HeartHandshake, PieChart, BrainCircuit, Activity, Lightbulb, AlertTriangle, Sliders, ArrowRight, Users, Crown, Monitor, Bell, Zap, Shield, Target, ClipboardCheck, Bot, IndianRupee, Truck, Trophy, TrendingDown, CheckCircle2, MessageSquare, MapPin, Calendar, LogOut } from 'lucide-react';
 
 const subComponentContent = {
@@ -74,36 +75,36 @@ const subComponentContent = {
   },
   'raw-materials': {
     title: 'Sourcing of Raw Materials',
-    intro: 'The Raw Material Procurement module streamlines the purchasing process for metals, diamonds, and gemstones.',
+    intro: 'Works out exactly how much gold and diamond the approved plan needs, and flags what to buy before stock runs short.',
     bullets: [
-      'Simplifies vendor communication and delivery schedule tracking.',
-      'Coordinates material purchasing with real-time manufacturing demands.',
-      'Minimizes inventory shortages to maintain uninterrupted production.'
+      'Converts the approved product plan into gold (grams) and diamond (carats) requirements, net of stock on hand.',
+      'Tracks days of cover per spec and triggers a reorder at 21 days for gold and 30 days for diamond.',
+      'Looks 16 weeks ahead so buying decisions are made before production is affected.'
     ],
     features: [
-      "Purchase Requisition & Order Management",
-      "Vendor Performance Management",
       "Material Requirement Planning",
-      "Procurement Approval Workflows",
-      "Quotation & Price Comparison",
-      "Delivery Tracking, Analytics & Cost Optimization"
+      "Days-of-Cover Monitoring",
+      "Automatic Reorder Triggers",
+      "16-Week Forward Calendar",
+      "Purchase Recommendations",
+      "RM Approval & Hand-off to Procurement"
     ]
   },
   'procurement-inventory': {
     title: 'Inventory Management',
-    intro: 'Inventory Management provides complete visibility and control over stock items across all warehouse locations.',
+    intro: 'Shows stock, open orders and safety levels for every product, and raises an alert the moment one drops too low.',
     bullets: [
-      'Monitors raw materials, work-in-progress, and finished goods in real time.',
-      'Reduces carrying costs by optimizing stock levels dynamically.',
-      'Prevents costly stockouts and shortages for sales and production teams.'
+      'Monitors finished-goods stock and gold and diamond stock side by side.',
+      'Calculates safety stock and days of cover per product to avoid both shortages and overstock.',
+      'Ranks shortages by severity and assigns an action: expedite, escalate to manager, or alert the planner.'
     ],
     features: [
-      "Real-Time Inventory Visibility",
-      "Multi-Location Inventory Tracking",
-      "Raw Material, WIP & Finished Goods Monitoring",
-      "Stock Alerts & Exception Management",
-      "Stock Movement & Batch Traceability",
-      "Inventory Valuation, Reporting & Dead Stock Analysis"
+      "Stock Visibility per Product",
+      "Three-Level Stock Alerts",
+      "Automatic Escalation Actions",
+      "Safety Stock & Days of Cover",
+      "Open Orders & Backlog Tracking",
+      "Raw Material Stock Monitoring"
     ]
   },
   'invoicing-vendor-management': {
@@ -2509,6 +2510,8 @@ const BubbleNetwork = ({ onLogout }) => {
                           'analyst-ai-monitoring': { src: '/ai_insight_engine.png', aspect: '1203 / 1019' },
                           'analyst-automated-reports': { src: '/business_intelligence.png', aspect: '1203 / 768' }
                         };
+                        const interactiveConfig = { 'order-fulfillment': SalesOrdersPreview };
+                        const Interactive = interactiveConfig[sub.id];
                         const config = imageConfig[sub.id];
                         const isContained = !!config;
                         const imageSrc = config ? config.src : '/map-bg.png';
@@ -2522,13 +2525,15 @@ const BubbleNetwork = ({ onLogout }) => {
                               aspectRatio: aspect,
                               maxHeight: '100%',
                               borderRadius: '16px', 
-                              backgroundImage: `url(${imageSrc})`, 
-                              backgroundSize: isContained ? 'contain' : 'cover', 
-                              backgroundPosition: 'center', 
-                              backgroundRepeat: 'no-repeat',
-                              backgroundColor: isContained ? '#fff' : 'transparent',
+                              ...(Interactive ? { overflow: 'hidden', background: '#fff' } : {
+                                backgroundImage: `url(${imageSrc})`,
+                                backgroundSize: isContained ? 'contain' : 'cover',
+                                backgroundPosition: 'center',
+                                backgroundRepeat: 'no-repeat',
+                                backgroundColor: isContained ? '#fff' : 'transparent'
+                              }),
                               boxShadow: '0 20px 40px rgba(0,0,0,0.1)' 
-                            }} />
+                            }}>{Interactive && <Interactive />}</div>
                           </div>
                         );
                       })()}
